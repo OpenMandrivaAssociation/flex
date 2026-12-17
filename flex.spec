@@ -6,7 +6,7 @@
 
 Summary:	A tool for creating scanners (text pattern recognizers)
 Name:		flex
-Version:	2.7.22
+Version:	2.7.23
 Release:	1
 License:	BSD
 Group:		Development/Other
@@ -15,9 +15,6 @@ Source0:	https://github.com/westes/flex/releases/download/v%{version}/%{name}-%{
 # Bison's generated parser asks Clang to ignore -Wmaybe-uninitialized.
 # Clang 23 rejects that warning group.
 Patch0:		flex-2.6.5-clang-no-Wmaybe-uninitialized.patch
-# C99 scanners call yywrap() from yyinput() before the prototype. Clang
-# rejects that implicit declaration, so tests/yyinput_eof_c99.c fails.
-Patch1:		flex-2.7.22-c99-yywrap-decl.patch
 BuildRequires:	gnu-config
 BuildRequires:	make
 BuildRequires:	slibtool
